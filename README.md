@@ -14,7 +14,7 @@ Edge Vision TinyML framework is a domain-specific TinyML framework for vision an
 
 <br />
 
-<img src="../docs/tinyml_vision_top_level.png "/>
+<img src="docs/tinyml_vision_top_level.png "/>
 
 <br />
 
@@ -44,7 +44,7 @@ Refer to the *model_zoo* directory for more details on the related model trainin
 - The multi-core design enables the concurrent execution of multiple models across several cores. This approach requires more hardware resources than a single-core design, as it instantiates multiple TinyML Accelerator modules.
 - Currently, the multi-core design is officially supported only on our Ti375C529 Development Board, which is optimized to harness the full power of our Sapphire High-Performance SoC. Although the design is compatible with our multi-core Sapphire SoC, users will need to manually port it to support multi-core configurations.
 
-<img src="../docs/tinyml_vision_top_level_multicore.jpg " width="1200" alt="TinyML Vision Top Level Multicore"/>
+<img src="docs/tinyml_vision_top_level_multicore.jpg " width="1200" alt="TinyML Vision Top Level Multicore"/>
 
 <br />
 
@@ -143,7 +143,7 @@ List of supported cameras for TinyML demo design:
 
 </br>
 
-Refer to [Frequently Asked Questions](../docs/faq.md) for general questions, guidelines for creating your own TinyML solution using Efinix TinyML platform and different camera support.
+Refer to [Frequently Asked Questions](docs/faq.md) for general questions, guidelines for creating your own TinyML solution using Efinix TinyML platform and different camera support.
 
 <br />
 
