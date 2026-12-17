@@ -1,0 +1,19 @@
+# Agent scratch and logs (agent-toolkit run_log.py, scratch files)
+.agent-cache/
+.agent-cache*/
+
+# Efinity build output of every project folder
+/tinyml_hello_world/*/outflow/
+/tinyml_hello_world/*/work_*/
+/tinyml_vision/*/outflow/
+/tinyml_vision/*/work_*/
+
+# Firmware build output of every app
+/tinyml_*/*/embedded_sw/*/software/standalone/*/build/
+
+# TinyML Generator output (written to output/ under the folder it is started from)
+/tools/tinyml_generator/output/
+
+# Efinity RISC-V IDE workspace files
+.metadata/
+ideconfig.properties

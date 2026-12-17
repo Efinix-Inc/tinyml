@@ -1,0 +1,3 @@
+Agent toolkit copy
+Version: 9e70f51868a5 (2026-12-15)
+Do not edit files here; update the whole folder from a newer toolkit version.
