@@ -6,7 +6,7 @@ repo="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$repo" || exit 0
 tool=agent-toolkit/tools/sync_skills.py
 if [ ! -f "$tool" ]; then
-  echo "SYNC SKIPPED: agent-toolkit/ is missing; restore it with: git checkout -- agent-toolkit"
+  echo "SYNC SKIPPED: agent-toolkit/ is empty; fetch the toolkit submodule with: git submodule update --init"
   exit 0
 fi
 for py in python3 python py; do

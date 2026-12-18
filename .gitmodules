@@ -1,0 +1,4 @@
+[submodule "agent-toolkit"]
+	path = agent-toolkit
+	url = ../efinix-agent-skills.git
+	branch = agent-support
