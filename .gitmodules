@@ -1,0 +1,4 @@
+[submodule "agent-toolkit"]
+	path = agent-toolkit
+	url = ../agent-toolkit.git
+	branch = main

@@ -161,7 +161,7 @@ params = {
         'res': True,
         'visible': True
     },
-    "RESHAPE_MODE": {
+    "RS_MODE": {
         'type': 'l',
         'combo':["STANDARD", "DISABLE"],
         'val': "STANDARD",
@@ -445,30 +445,20 @@ class Widget(QWidget):
         else: 
             return cache_size_val      
 
-    def append_row(self,module,data,bold_font=False):
-        data_row=[]
+    def append_row(self, module, data, bold_font=False):
         font = QFont()
-        background=QColor(255,255,255)
-        if(bold_font):
-            font.setBold(True)
-            background=QColor(200,200,200)
+        font.setBold(bold_font)
 
-        module=QStandardItem(module)
-        module.setFont(font)
-        module.setBackground(background)
+        items = [QStandardItem(module)] + [QStandardItem(str(i)) for i in data]
+        for it in items:
+            it.setFont(font)
+            if bold_font:
+                it.setBackground(self._highlight_color())
+        self.res_model.appendRow(items)
 
-        for i in data:
-            col=QStandardItem(str(i))
-            col.setFont(font)
-            col.setBackground(background)
-            data_row.append(col)
-
-        self.res_model.appendRow([module,
-            data_row[0], 
-            data_row[1], 
-            data_row[2], 
-            data_row[3], 
-            data_row[4]])
+    def _highlight_color(self):
+        base = QGuiApplication.palette().color(QPalette.ColorRole.Base)
+        return base.darker(115) if base.lightness() > 128 else base.lighter(150)
 
 
 
@@ -550,7 +540,7 @@ class Widget(QWidget):
             "FC_MODE",
             "MUL_MODE",
             "MIN_MAX_MODE",
-            "RESHAPE_MODE"
+            "RS_MODE"
         ]
         
         for accel in accelerator_modes:

@@ -150,3 +150,28 @@ Refer to [Frequently Asked Questions](docs/faq.md) for general questions, guidel
 Software Tools Version:
 - [Efinity® IDE](https://www.efinixinc.com/support/efinity.php) v2026.1.132
 - [Efinity® RISC-V Embedded Software IDE](https://www.efinixinc.com/support/efinity.php) v2026.1.0.7
+
+<br />
+
+## AI Agent Support
+
+This repository works with AI coding agents such as Claude Code and Codex. [`AGENTS.md`](AGENTS.md) gives them the TinyML design rules, and two sets of skills give them step-by-step procedures:
+
+- `agent-toolkit/`: the shared Efinix agent toolkit, with skills and command-line tools to build, flash and debug the designs. It is a Git submodule of [agent-toolkit](https://github.com/Efinix-Inc/agent-toolkit).
+- `skills/`: TinyML's own skills, such as checking a new model (`tinyml-model-preflight`), generating and installing accelerator and model files (`tinyml-model-deploy`), validating inference and timing (`tinyml-inference-validation`), camera integration (`tinyml-vision-integration`), the Ti375 multicore design (`tinyml-multicore`) and accelerator tuning (`tinyml-accelerator-tuning`).
+
+Clone with submodules so that `agent-toolkit/` is filled in:
+
+```
+git clone --recurse-submodules https://github.com/Efinix-Inc/tinyml.git
+```
+
+In a clone made without it, run `git submodule update --init`. The agents find the skills through `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex and other Agent Skills tools). Claude Code keeps these lists up to date at the start of each session. With other agents, run `bash .claude/hooks/sync_skills.sh` after adding or changing a skill.
+
+To move to a newer toolkit, update the submodule, run the sync and commit both together:
+
+```
+git submodule update --remote agent-toolkit
+bash .claude/hooks/sync_skills.sh
+git add agent-toolkit .claude/skills .agents/skills
+```
