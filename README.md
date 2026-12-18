@@ -157,7 +157,7 @@ Software Tools Version:
 
 This repository works with AI coding agents such as Claude Code and Codex. [`AGENTS.md`](AGENTS.md) gives them the TinyML design rules, and two sets of skills give them step-by-step procedures:
 
-- `agent-toolkit/`: the shared Efinix agent toolkit, with skills and command-line tools to build, flash and debug the designs. It is a Git submodule of [efinix-agent-skills](https://github.com/Efinix-Inc/efinix-agent-skills).
+- `agent-toolkit/`: the shared Efinix agent toolkit, with skills and command-line tools to build, flash and debug the designs. It is a Git submodule of [agent-toolkit](https://github.com/Efinix-Inc/agent-toolkit).
 - `skills/`: TinyML's own skills, such as checking a new model (`tinyml-model-preflight`), generating and installing accelerator and model files (`tinyml-model-deploy`), validating inference and timing (`tinyml-inference-validation`), camera integration (`tinyml-vision-integration`), the Ti375 multicore design (`tinyml-multicore`) and accelerator tuning (`tinyml-accelerator-tuning`).
 
 Clone with submodules so that `agent-toolkit/` is filled in:
