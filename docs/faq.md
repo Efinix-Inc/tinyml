@@ -410,4 +410,4 @@ In the Efinity software:
    - seed
    - placer_effort_level
 
-Refer to [Efinity Timing Closure User Guide](https://www.efinixinc.com/docs/efinity-timing-closure-v5.0.pdf) for more details on these options and how to optimize timing closure.
+Refer to [Efinity Timing Closure User Guide](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=UG-EFN-TIMING) for more details on these options and how to optimize timing closure.
