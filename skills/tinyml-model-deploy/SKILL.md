@@ -46,6 +46,7 @@ project and app, and prove the result in software before the camera. Background:
 
 ## Traps
 - Regenerating in the GUI deletes and recreates `output/<model>_core<N>/`: copy hand edits out first.
+- Running the generator headless on Windows: use efx.cmd with QT_QPA_PLATFORM=windows, never offscreen (Efinity's Python      ships only the windows plugin), and never call .show().
 - Never edit parallelism or FIFO macros by hand, or copy them from another model: regenerate. A regenerated
   FIFO value can differ from the shipped file for the same model (Ti180 YOLO `FILTER_FIFO_A` 375 vs 200):
   the generator's value wins.
