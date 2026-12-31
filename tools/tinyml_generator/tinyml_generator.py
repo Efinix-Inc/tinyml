@@ -604,7 +604,7 @@ class Widget(QWidget):
         oc.write(array)
         oc.close()
         self.E.append("Generated model file: %s... " % ohp)
-        self.E.append("Include the file under :" + "embedded_sw/SapphireSoC/software/standalone/<application_name>/src/model")
+        self.E.append("Include the file under :" + "embedded_sw/<soc>/software/standalone/<application_name>/src/model (<soc> is SapphireSoc, or efx_hard_soc on Ti375)")
         self.E.setFontWeight(QFont.Weight.Bold)             
         self.E.append("End File Generation") 
         self.E.append("\n")       

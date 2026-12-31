@@ -17,3 +17,13 @@
 # Efinity RISC-V IDE workspace files
 .metadata/
 ideconfig.properties
+
+# Old firmware folder left by an SoC upgrade (Efinity 2026.2+), and sweep results
+/tinyml_*/*/embedded_sw/*_bak/
+/tinyml_*/*/run_sweep_*/
+/tinyml_*/*/run_AOE*/
+
+# IP Manager working files (the ones already tracked stay tracked)
+/tinyml_*/*/ip/*/ipm/
+/tinyml_*/*/ip/*/*_tmpl.*
+/tinyml_*/*/ip/*/settings.checksum

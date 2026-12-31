@@ -22,12 +22,14 @@ project and app, and prove the result in software before the camera. Background:
   `AGENTS.md` §4). For a firmware-only task, keep the existing bitstream's settings and say if the model needs more.
 
 ## Steps
-1. **Generate.** The generator is a GUI (Qt) app that the user runs in their own terminal, as its README says:
-   Efinity's `setup.bat` (Linux `source setup.sh`), then `python3 tinyml_generator.py` from
-   `tools/tinyml_generator/`. You don't start it. Tell them
-   the settings to enter (model, CPU ID, AXI width, modes, parallelism, cache) and check the visible CPU ID before
-   each Generate. Generate once per model and core.
-2. **Check the output** in `output/<model>_core<N>/` under the folder the GUI was started from:
+1. **Generate**, once per model and core, with this skill's script. It runs the generator's own Open and Generate code
+   without showing the window (example: Ti375 core 0):
+   `agent-toolkit\tools\efx.cmd skills\tinyml-model-deploy\scripts\generate.py <model.tflite> --axi 128 --in-par 16 --out-par 4 --cache 8192 --multicore --cpu-id 0`
+   Leave out `--multicore --cpu-id` for a single-core board; `--mode ADD_MODE=DISABLE` changes a mode. If the user
+   prefers the window: Efinity's `setup.bat` (Linux `source setup.sh`), then `python3 tinyml_generator.py` from
+   `tools/tinyml_generator/`; tell them the settings and have them check the CPU ID before each Generate.
+2. **Check the output** in `output/<model>_core<N>/` under `.agent-cache/tinyml-generator/` (the script; `--out` changes
+   it) or under the folder the GUI was started from. Compare the script's `SETTINGS` line with what you wanted. Files:
    `tinyml_core<N>_define.v`, `<model>_model_data.h`, `<model>_model_data.cc` (the README's older names are
    wrong). The model stem must be a valid C identifier: the symbols `<model>_model_data` and
    `<model>_model_data_len` come from it.
@@ -45,8 +47,15 @@ project and app, and prove the result in software before the camera. Background:
    then integrate with the camera (skill tinyml-vision-integration).
 
 ## Traps
-- Regenerating in the GUI deletes and recreates `output/<model>_core<N>/`: copy hand edits out first.
-- Running the generator headless on Windows: use efx.cmd with QT_QPA_PLATFORM=windows, never offscreen (Efinity's Python      ships only the windows plugin), and never call .show().
+- Regenerating deletes and recreates `output/<model>_core<N>/`: copy hand edits out first.
+- Driving the generator from your own script on Windows: set `QT_QPA_PLATFORM=windows`, never `offscreen` (Efinity's
+  Python ships only that plugin), and never call `.show()`. `generate.py` does both.
+- Modes the analyzer reports as unused are greyed out and stay `DISABLE`, even if the reference demo has them on: the
+  model doesn't need them. The analyzer says nothing about `RS_MODE` (reshape), so it stays `STANDARD`; set it to
+  `DISABLE` only after checking that the model has no reshape.
+- `Ti375C529_tinyml_hello_world` ships a core 0 define that matches no single model (FIFO 1404, all modes on),
+  probably so that one bitstream can run several apps. Regenerating it for one model is correct for that model only: the YOLO
+  version (224) ran `tinyml_ypd` and `tinyml_mc_multi_model` correctly, but don't expect other core 0 models to fit.
 - Never edit parallelism or FIFO macros by hand, or copy them from another model: regenerate. A regenerated
   FIFO value can differ from the shipped file for the same model (Ti180 YOLO `FILTER_FIFO_A` 375 vs 200):
   the generator's value wins.
@@ -56,5 +65,5 @@ project and app, and prove the result in software before the camera. Background:
 - Allocation error: check the tensor arena. Linker region error: check the application region and physical
   memory before regenerating the SoC; never patch a generated linker script.
 - Analyzer crashes, capacity limits or incomplete analysis: `references/analyzer-recovery.md`.
-- The demos print only total inference time (`Inference time: <n>ms`). For preprocessing, Invoke time and FPS and
-  postprocessing per frame, add the `TML_PERF` records in `references/runtime-metrics.md`.
+- The demos print only `Inference time` lines (one total, or front layers, Yolo layer and total). For
+  preprocessing, Invoke time and FPS and postprocessing per frame, add the `TML_PERF` records in `references/runtime-metrics.md`.

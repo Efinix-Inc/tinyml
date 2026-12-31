@@ -16,7 +16,7 @@ Changing model data alone does not automatically require a different accelerator
 
 First resolve board/design-derived Standard parallelism and requested cache settings using [board defaults](board-defaults.md). This applies to every target, including Ti60, Ti180, Ti375 and future demos; inspect each selected core for multicore. These generation inputs are separate from model-dependent FIFO sizing. Respect explicit user overrides and an existing-bitstream contract.
 
-The generator in this repository is a GUI (Qt) application with no command-line mode. The user runs it after sourcing Efinity (`setup.bat` on Windows, `source setup.sh` on Linux) with `python3 tinyml_generator.py` from `tools/tinyml_generator/` (its README). Tell the user the exact settings to enter, and don't try to drive the GUI yourself. Its analyzer can be run on its own from the command line for checks: `tools/tinyml_generator/bin/tflite.exe <model> <in_parallel> <out_parallel> <axi_width>` (Linux `bin/tflite`) prints the input/output shapes (`type: 9` is int8), one `<OPERATOR>:<n>` line per node, the `*_mode` lines (1 = used), FIFO sizes and `cache_depth`. The shipped demos turn off some modes the analyzer reports and use their own cache depth: keep the reference's choices unless the user asks for more.
+The generator in this repository is a GUI (Qt) application. `skills/tinyml-model-deploy/scripts/generate.py` runs it from the command line without its window (SKILL.md step 1). A user who prefers the window runs `python3 tinyml_generator.py` from `tools/tinyml_generator/` after Efinity's `setup.bat` (Linux `source setup.sh`): tell them the exact settings to enter. Its analyzer can be run on its own from the command line for checks: `tools/tinyml_generator/bin/tflite.exe <model> <in_parallel> <out_parallel> <axi_width>` (Linux `bin/tflite`) prints the input/output shapes (`type: 9` is int8), one `<OPERATOR>:<n>` line per node, the `*_mode` lines (1 = used), FIFO sizes and `cache_depth`. The shipped demos turn off some modes the analyzer reports and use their own cache depth: keep the reference's choices unless the user asks for more.
 
 When the selected reference enables cache, enter its requested depth and validate it for the new model and modes. Report blocked support and obtain a recovery choice instead of silently dropping that default. Unreported modes stay disabled; inspect the actual model rather than assuming support.
 
@@ -24,7 +24,7 @@ When the selected reference enables cache, enter its requested depth and validat
 
 For either route, select a fully integer quantized `.tflite`, CPU configuration/ID, AXI width, modes, parallelism and cache from the target hardware/model. Verify the visible CPU ID before each Generate action and record the settings used. Generate separately for each model/core combination; renaming core 0's file does not configure another core because macros embed the ID.
 
-Let `<stem>` be the input model filename without `.tflite` and `<N>` the selected CPU ID. Output is relative to the folder the GUI was started from:
+Let `<stem>` be the input model filename without `.tflite` and `<N>` the selected CPU ID. Output is under `.agent-cache/tinyml-generator/` with `generate.py`, or under the folder the GUI was started from:
 
 ```text
 output/<stem>_core<N>/

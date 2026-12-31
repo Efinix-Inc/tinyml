@@ -29,8 +29,9 @@ Failure recovery and reuse rules: `skills/tinyml-inference-validation/references
    observation over the time you watched, not a guarantee.
 
 ## Timing
-- The shipped demos print only `Inference clock cycle (hex)` and `Inference time: <n>ms` (cycles divided by
-  `SYSTEM_CLINT_HZ`). When stage timings are asked for, add one `TML_PERF` record per inference: preprocessing,
+- The shipped demos print only `Inference clock cycle (hex)` and `Inference time` lines in ms (cycles divided by
+  `SYSTEM_CLINT_HZ`): one total, or `(front layers)`, `(Yolo layer)` and `(Total)`. When stage timings
+  are asked for, add one `TML_PERF` record per inference: preprocessing,
   Invoke time, Invoke FPS, postprocessing, plus the core ID when several run
   (`skills/tinyml-model-deploy/references/runtime-metrics.md`). Use the BSP's timer frequency, and keep UART
   printing outside the timed regions.
@@ -38,7 +39,9 @@ Failure recovery and reuse rules: `skills/tinyml-inference-validation/references
   `agent-toolkit\tools\efx.cmd skills\tinyml-inference-validation\scripts\check_metrics.py --uart <capture.bin> --output .agent-cache\metrics.json`.
   Multicore: add `--expected-cores 0 1 2 3 --required-mode accelerated`. Known timer: add `--expected-timer-hz`
   with `timer_hz` and `invoke_ticks` in the records. Missing timings can't be rebuilt from a boot banner.
-- UART capture and flashing: skills efinix-uart and efinity-flash.
+- UART capture and flashing: skills efinix-uart and efinity-flash. For `check_metrics.py` and `tensor_frames.py` use the
+  exact-byte file `.agent-cache\uart-<port>.bin`, not the `.log`. The record and tensor-dump formats the firmware must
+  print are in `runtime-metrics.md` above.
 
 ## Traps
 - A trap or mismatch after an earlier success line is still a failure.
