@@ -28,7 +28,8 @@ Options: `--reference-project <project>` for another reference on the same board
 - `channel_count`: from `tinyml_defines.v`. A multicore reference means `CPU CONFIG` MULTICORE in the generator,
   core 0 included. `review_needed` is set when the channel selection isn't recognised: then don't use the values.
 - `generator_args`: for another command-line generator; ignore it. Pass the `settings` values to `generate.py`
-  (`--axi`, `--in-par`, `--out-par`, `--cache`).
+  (`--axi`, `--in-par`, `--out-par`, `--cache`). They don't include the modes: read those in the reference's
+  `source/tinyml/tinyml_core<N>_define.v` and pass `--mode <NAME>=DISABLE` for each one it turns off.
 
 ## Use them
 1. Enter the reference's parallelism, AXI width and cache settings for the new model.

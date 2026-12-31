@@ -1,6 +1,6 @@
 # TinyML UART timing metrics
 
-Use when implementing or verifying a running inference demo. The shipped demos print only `Inference clock cycle (hex)` and `Inference time` lines (a total, or front layers, Yolo layer and total); the `TML_PERF` record below is the format to add when stage timings are needed. These instructions concern firmware instrumentation; capturing UART alone cannot produce missing stage timings.
+Use when implementing or verifying a running inference demo. The shipped demos print only `Inference clock cycle (hex)` and `Inference time` lines (a total; or front layers, Yolo layer and total; or, in the hello-world face landmark app, front layers and output layer); the `TML_PERF` record below is the format to add when stage timings are needed. These instructions concern firmware instrumentation; capturing UART alone cannot produce missing stage timings.
 
 ## Measure stages separately
 

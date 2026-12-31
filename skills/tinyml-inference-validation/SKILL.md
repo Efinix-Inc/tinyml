@@ -30,7 +30,8 @@ Failure recovery and reuse rules: `skills/tinyml-inference-validation/references
 
 ## Timing
 - The shipped demos print only `Inference clock cycle (hex)` and `Inference time` lines in ms (cycles divided by
-  `SYSTEM_CLINT_HZ`): one total, or `(front layers)`, `(Yolo layer)` and `(Total)`. When stage timings
+  `SYSTEM_CLINT_HZ`): one total; or `(front layers)`, `(Yolo layer)` and `(Total)`; or, in the hello-world face
+  landmark app, `(front layers)` and `(output layer)`. When stage timings
   are asked for, add one `TML_PERF` record per inference: preprocessing,
   Invoke time, Invoke FPS, postprocessing, plus the core ID when several run
   (`skills/tinyml-model-deploy/references/runtime-metrics.md`). Use the BSP's timer frequency, and keep UART

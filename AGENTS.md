@@ -51,7 +51,11 @@ Each project folder is a self-contained copy: do not consolidate folders or shar
 | Add your own custom-instruction accelerator | `docs/faq.md`; `ref_files/user_def_accelerator/` (Ti180, Ti375 hello world) |
 | No boot message, hang or crash | Skills efinix-boot-debug, efinix-uart, sapphire-riscv-debug |
 | FPGA compile: undefined macro `TML_C<N>_RS_MODE` | The define file came from an older generator (§4) |
+| Change, add or upgrade an IP core, or change the external memory | Skills efinity-ip, efinity-external-memory (only when the user asks, §4) |
+| Find what a pin connects to on a development kit | Skill efinix-board-pins (pin maps for the Ti180J484 and Ti375C529 kits and the camera and HDMI daughter cards); Ti60F225 has no pin map, so use the schematic PDF (`https://www.efinixinc.com/support/docsdl.php?s=ef&pn=TI60F225-BRD-SCHM`) |
+| See signals inside the FPGA | Skill efinix-debug-core to add the Logic Analyzer, then efinix-debug-capture |
 | An Efinix tool prints an error | Skill efinix-knowledge-base first, then efinity-messages |
+| Look up a spec, pinout, register or IP setting in the Efinix documents | Skill efinix-docs (offline search of the Efinix documents and answered forum threads); without it, the guides in §6. It has little TinyML-specific content: for the TinyML flow, use this repository's `README.md` and `docs/` |
 
 ## 3. Build and validation
 
@@ -84,7 +88,7 @@ Background, for when a tool fails or the user builds by hand:
 **Generated and tool-managed files**
 - Do not hand-edit generated IP or BSP output; change the IP settings and regenerate. Do not reconfigure IPs other than Sapphire unless asked.
 - Keep the bundled TFLM sources and `common/tinyml_lib.a` unless the task changes them. A new app starts as a copy of the closest app on the same board, with its makefile and startup files.
-- The generator GUI deletes and recreates `output/<model>_core<N>/` on every Generate: copy hand edits out first.
+- The generator (`generate.py` or its GUI) deletes and recreates `output/<model>_core<N>/` on every run: copy hand edits out first.
 
 **Never**
 - Invent register addresses, clock frequencies, accelerator settings, timing values or pin assignments; take them from the project files or the guides in §6.
@@ -102,9 +106,9 @@ Background, for when a tool fails or the user builds by hand:
 
 ## 6. References and escalation
 
-When unsure, read in this order: the family `README.md`, `docs/faq.md`, the relevant guide below, then the repository; then ask the user. If sources disagree (code vs README vs guide), report the discrepancy and cite each source instead of picking one silently. Known ones: `tools/tinyml_generator/README.md` names the outputs `output/<model>/<model>.cc`, the code writes `output/<model>_core<N>/<model>_model_data.cc`; the same README still calls the reshape option `RESHAPE_MODE`, the GUI and define files call it `RS_MODE`; `tinyml_hello_world/README.md` lists core 1–3 of `tinyml_mc_multi_model` as face landmark, MobileNet and ResNet, while `main.cc` runs face detection, face landmark and face landmark; `docs/faq.md`'s `PICAM_VERSION` is unused (§1); `docs/Ti375C529_single_core_high-level.md` calls itself firmware-only but lists hardware changes, shows two `HART_COUNT` values, doesn't say to comment out `NUM_TINYML_CHANNEL_4`, and its image links only work from the copy in `tinyml_vision/Ti375C529_multicore_demo/`; `docs/Ti375C529_evsoc_tinyml_ypd.md` speaks of one accelerator while the project builds four channels; `tinyml_vision/README.md` lists single-core examples only for Ti60/Ti180.
+When unsure, read in this order: the family `README.md`, `docs/faq.md`, the relevant guide below (through the efinix-docs search when it is installed), then the repository; then ask the user. If sources disagree (code vs README vs guide), report the discrepancy and cite each source instead of picking one silently. Known ones: `tools/tinyml_generator/README.md` names the outputs `output/<model>/<model>.cc`, the code writes `output/<model>_core<N>/<model>_model_data.cc`; the same README still calls the reshape option `RESHAPE_MODE`, the GUI and define files call it `RS_MODE`; `tinyml_hello_world/README.md` lists core 1–3 of `tinyml_mc_multi_model` as face landmark, MobileNet and ResNet, while `main.cc` runs face detection, face landmark and face landmark; `docs/faq.md`'s `PICAM_VERSION` is unused (§1); `docs/Ti375C529_single_core_high-level.md` calls itself firmware-only but lists hardware changes, shows two `HART_COUNT` values, doesn't say to comment out `NUM_TINYML_CHANNEL_4`, and its image links only work from the copy in `tinyml_vision/Ti375C529_multicore_demo/`; `docs/Ti375C529_evsoc_tinyml_ypd.md` speaks of one accelerator while the project builds four channels; `tinyml_vision/README.md` lists single-core examples only for Ti60/Ti180.
 
-These links always open the latest version of each guide; open only the one the task needs, and say which version you used.
+**Documentation search first, PDF second.** For every Efinix guide link in this repository (below, in `docs/`, in the READMEs and in the skills): if the efinix-docs documentation search is installed, search it first and open the PDF only when the search doesn't answer. If it isn't installed, open the PDF; skill efinix-docs can install the search with the user's agreement. Board schematics are not in the search: use the pin maps (skill efinix-board-pins) or the schematic PDF. The links below always open the latest version of each guide. Open only the guide the task needs, and say which version you used.
 - [Edge Vision SoC User Guide (UG-EVSOC)](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=UG-EVSOC): hardware setup for Ti60/Ti180, combining bitstream and firmware in flash
 - [Sapphire RV32 SoC User Guide](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=SAPPHIREUG) (Ti60, Ti180)
 - [High-Performance Sapphire RV32 SoC Data Sheet](https://www.efinixinc.com/support/docsdl.php?s=ef&pn=SAPPHIREHPBDS) (Ti375C529 hardened SoC: address map, boot flow, custom-instruction interface)
@@ -116,7 +120,7 @@ These links always open the latest version of each guide; open only the one the 
 **When the repository, the guides and the toolkit don't answer it**, tell the user where to go rather than guessing:
 - TinyML design or generator problems and a wrong `tinyml-*` skill: [TinyML GitHub issues](https://github.com/Efinix-Inc/tinyml/issues).
 - A wrong shared skill or toolkit tool (anything under `agent-toolkit/`): [agent-toolkit GitHub issues](https://github.com/Efinix-Inc/agent-toolkit/issues).
-- Efinity, IP, device or board questions: [Efinix support](https://www.efinixinc.com/support/) and the [Efinix forum](https://forum.efinix.net/) (needs an Efinix account).
+- Efinity, IP, device or board questions: search efinix-docs first when it is installed (it holds the forum threads Efinix staff have answered), then [Efinix support](https://www.efinixinc.com/support/) and the [Efinix forum](https://forum.efinix.net/) (needs an Efinix account).
 - For a support request, offer to collect the logs and changed files: `agent-toolkit\tools\efx.cmd run_log.py bundle --out .agent-cache/repro.zip --files <files>` (Linux `efx.sh`). Never include anything the user hasn't agreed to share.
 
 ## 7. Agent toolkit and TinyML skills
