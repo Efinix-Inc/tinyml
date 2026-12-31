@@ -14,7 +14,10 @@ Background: `docs/model_conversion.md`, `docs/faq.md`.
 2. **Contract.** Input and output shapes, types, quantization (scale, zero point), operator list and versions,
    custom operators and subgraphs:
    `py skills\tinyml-model-preflight\scripts\audit_model.py --model <m.tflite> --output .agent-cache\audit.json`
-   (any Python 3 that has `ai_edge_litert` or `tensorflow`; Efinity's Python has neither). If the user has them in
+   (any Python 3 that has `ai_edge_litert` or `tensorflow`; Efinity's Python has neither, and the newest Python may have
+   no wheel yet: 3.12 worked, 3.13 has a wheel, 3.15 did not. Setup: `py -0` lists the installed versions with the
+   names `py` knows them by; use one of those, e.g. `py -3.13 -m venv .agent-cache\venv`, then
+   `.agent-cache\venv\Scripts\pip install ai-edge-litert numpy`, and run the script with that `python`). If the user has them in
    another environment, add `--python-path <its site-packages>`; otherwise ask before installing (a virtual
    environment, never the global or Efinity Python). Normalization, colour order and output meaning come from the training
    code or the user, not from quantization numbers.

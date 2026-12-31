@@ -14,7 +14,8 @@ project, never from model data or another board.
    normalization and quantization. Follow RTL, firmware constants, DMA lengths and buffer ownership together.
 2. Two parts are RTL and need an FPGA build to change: the input colour format (`parameter RGB2GRAYSCALE` in
    `edge_vision_soc.v`, `"ENABLE"` only in the MobileNet demos) and the YOLO demos' hardware box drawing
-   (`source/display/box_annotator`, fed through `BBOX_CMD_ADDRESS`). A grayscale model behind an RGB demo, or a
+   (Ti60/Ti180: `source/display/box_annotator`, fed through `BBOX_CMD_ADDRESS`; Ti375:
+   `source/display/annotator/Annotator.v`, fed from `YOLO_BOX_CMD_OFFSET`). A grayscale model behind an RGB demo, or a
    classifier in place of YOLO, is therefore not a firmware-only change.
 3. Map every frame, preprocessing, tensor and stack region; check sizes and overlap. Ti60 uses HyperRAM, so its
    addresses differ from Ti180 and Ti375.

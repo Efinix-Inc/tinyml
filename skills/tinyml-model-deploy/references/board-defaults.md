@@ -17,7 +17,9 @@ user names, or list the candidates and ask; never fall back to Ti180 values.
 
 ## Read them with the helper
 
-    py skills\tinyml-model-deploy\scripts\read_board_profile.py --repo-root . --board Ti180J484 --core-id 0
+    agent-toolkit\tools\efx.cmd skills\tinyml-model-deploy\scripts\read_board_profile.py --repo-root . --board Ti180J484 --core-id 0
+
+Self-test: `test_read_board_profile.py --repo-root .` in the same folder.
 
 Options: `--reference-project <project>` for another reference on the same board (the helper checks the device);
 `--board <device> --reference-project <demo> --core-id <n>` for a new design. Output:
@@ -25,7 +27,8 @@ Options: `--reference-project <project>` for another reference on the same board
   depth). They are starting values, not proof that the new model fits.
 - `channel_count`: from `tinyml_defines.v`. A multicore reference means `CPU CONFIG` MULTICORE in the generator,
   core 0 included. `review_needed` is set when the channel selection isn't recognised: then don't use the values.
-- `generator_args`: for a command-line generator this repository doesn't have yet; ignore it.
+- `generator_args`: for another command-line generator; ignore it. Pass the `settings` values to `generate.py`
+  (`--axi`, `--in-par`, `--out-par`, `--cache`).
 
 ## Use them
 1. Enter the reference's parallelism, AXI width and cache settings for the new model.
